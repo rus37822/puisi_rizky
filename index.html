@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri Puisi Rizky</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Georgia', serif;
+    overflow-x:hidden;
+    background:#0a0a0a;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* ================= SPLASH SCREEN ================= */
+
+#splash-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    z-index:1000;
+    transition:0.8s;
+}
+
+#splash-screen.fade-out{
+    opacity:0;
+    pointer-events:none;
+}
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0;}
+    50%{opacity:1;}
+}
+
+.shooting-star{
+    position:absolute;
+    height:2px;
+    background:linear-gradient(90deg,#fff,transparent);
+    animation:shoot 3s linear infinite;
+}
+
+@keyframes shoot{
+    0%{
+        transform:translateX(0) translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateX(-500px) translateY(500px);
+        opacity:0;
+    }
+}
+
+.sakura{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:rgba(255,182,193,0.8);
+    border-radius:50% 0 50% 0;
+    animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0.2;
+    }
+}
+
+.splash-content{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.splash-title{
+    font-size:4em;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,0.5);
+    animation:fadeInScale 1.5s ease;
+}
+
+@keyframes fadeInScale{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.splash-subtitle{
+    font-size:1.4em;
+    margin-bottom:40px;
+    font-style:italic;
+    animation:fadeInUp 1.5s ease 0.4s both;
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.btn-enter{
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    background:rgba(255,255,255,0.2);
+    border:2px solid white;
+    color:white;
+    font-size:1.1em;
+    cursor:pointer;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+
+.btn-enter:hover{
+    background:white;
+    color:#667eea;
+    transform:scale(1.08);
+}
+
+/* ================= POEM SCREEN ================= */
+
+#poem-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#1a1a2e,#16213e);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+#poem-screen.show{
+    display:flex;
+}
+
+.poem-background{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.floating-petal{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:rgba(255,182,193,0.5);
+    border-radius:50% 0 50% 0;
+    animation:floatPetal 10s linear infinite;
+}
+
+@keyframes floatPetal{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh) translateX(100px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.poem-container{
+    position:relative;
+    z-index:10;
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    border-radius:30px;
+    padding:50px;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    overflow-y:auto;
+    max-height:90vh;
+    animation:slideIn 1s ease;
+}
+
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(0.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.poem-category-badge{
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    font-size:0.9em;
+    margin-bottom:25px;
+}
+
+.poem-title-main{
+    font-size:3em;
+    color:white;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.poem-text{
+    color:#e0e0e0;
+    font-size:1.2em;
+    line-height:2.1;
+    white-space:pre-line;
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.poem-author-main{
+    color:#b0b0b0;
+    text-align:right;
+    margin-bottom:35px;
+    font-style:italic;
+}
+
+.poem-actions{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+}
+
+.btn-action{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1em;
+}
+
+.btn-next{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+}
+
+.btn-next:hover{
+    transform:translateY(-3px);
+}
+
+.btn-back{
+    background:rgba(255,255,255,0.1);
+    color:white;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.btn-back:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media(max-width:992px){
+
+    .splash-title{
+        font-size:3em;
+    }
+
+    .poem-container{
+        padding:40px 30px;
+    }
+
+    .poem-title-main{
+        font-size:2.3em;
+    }
+
+    .poem-text{
+        font-size:1.1em;
+    }
+}
+
+/* HP */
+@media(max-width:768px){
+
+    .splash-title{
+        font-size:2.2em;
+        line-height:1.4;
+    }
+
+    .splash-subtitle{
+        font-size:1em;
+    }
+
+    .btn-enter{
+        width:100%;
+        max-width:260px;
+        font-size:1em;
+    }
+
+    .poem-container{
+        padding:30px 22px;
+        border-radius:25px;
+    }
+
+    .poem-category-badge{
+        font-size:0.8em;
+    }
+
+    .poem-title-main{
+        font-size:1.8em;
+        line-height:1.4;
+    }
+
+    .poem-text{
+        font-size:1em;
+        line-height:1.9;
+    }
+
+    .poem-author-main{
+        text-align:center;
+        font-size:1em;
+    }
+
+    .poem-actions{
+        flex-direction:column;
+    }
+
+    .btn-action{
+        width:100%;
+    }
+}
+
+/* HP kecil */
+@media(max-width:480px){
+
+    .splash-title{
+        font-size:1.7em;
+    }
+
+    .splash-subtitle{
+        font-size:0.9em;
+    }
+
+    .poem-container{
+        padding:25px 18px;
+    }
+
+    .poem-title-main{
+        font-size:1.5em;
+    }
+
+    .poem-text{
+        font-size:0.95em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash-screen">
+
+    <div class="stars" id="stars"></div>
+
+    <div class="splash-content">
+        <h1 class="splash-title"></h1>
+        <p class="splash-subtitle">"sebuah hati yang menulis"</p>
+
+        <button class="btn-enter" onclick="showRandomPoem()">
+            Lihat Puisi
+        </button>
+    </div>
+
+</div>
+
+<!-- POEM -->
+<div id="poem-screen">
+
+    <div class="poem-background" id="poem-background"></div>
+
+    <div class="poem-container">
+
+        <span class="poem-category-badge" id="poem-category"></span>
+
+        <h1 class="poem-title-main" id="poem-title"></h1>
+
+        <div class="poem-text" id="poem-text"></div>
+
+        <p class="poem-author-main" id="poem-author"></p>
+
+
+        <div class="poem-actions">
+            <button class="btn-action btn-next" onclick="showRandomPoem()">
+               Penjelasan Puisi
+            </button>
+
+
+            <button class="btn-action btn-back" onclick="backToSplash()">
+                Kembali 
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const poems = [
+{
+    category:"Rizky",
+    title:"Tentang Senyummu",
+    author:"Rizky/2/5/2025",
+    full:`Aku tidak pandai merangkai kata
+Juga bukan seseorang
+Yang selalu tahu cara membuatmu terkesan
+
+Tapi setiap kali kau tersenyum
+Ada hal sederhana
+Yang membuat hariku terasa lebih tenang
+
+Dan karena itu puncak sejati
+Bukan tentang indahnya langit senja
+Melainkan tatapan matamu
+Yang selalu berhasil
+Menenangkan isi kepalaku
+
+Aku tidak ingin terburu-buru
+Aku hanya ingin mengenalmu
+Sedikit lebih dekat
+Setiap harinya`
+},
+
+
+
+
+
+{
+title:"penjelasan puisi",
+author:"iky",
+full:`pusisi ini gua buat waktu gua lagi di puncak
+di suatu tempat yang selalu gua datengi kalo di puncak
+gua tulis setegah dari puisi itu di puncak dan untuk sisanya lagi
+gua lanjutin dalam perjalanan pulang saat gua lagi bawa motor
+sampe di rumah gua tulis semuah puisi yang udah gua buat.`
+},
+
+];
+
+let lastPoem = -1;
+
+/* Generate stars */
+function createStars(){
+
+    const stars = document.getElementById('stars');
+
+    for(let i=0;i<100;i++){
+
+        const star = document.createElement('div');
+
+        star.className='star';
+
+        star.style.left=Math.random()*100+'%';
+        star.style.top=Math.random()*100+'%';
+
+        star.style.animationDelay=Math.random()*3+'s';
+
+        stars.appendChild(star);
+    }
+
+    for(let i=0;i<5;i++){
+
+        const shooting = document.createElement('div');
+
+        shooting.className='shooting-star';
+
+        shooting.style.left=Math.random()*100+'%';
+        shooting.style.top=Math.random()*50+'%';
+
+        shooting.style.width=(Math.random()*100+50)+'px';
+
+        shooting.style.animationDelay=Math.random()*3+'s';
+
+        stars.appendChild(shooting);
+    }
+
+    for(let i=0;i<20;i++){
+
+        const sakura = document.createElement('div');
+
+        sakura.className='sakura';
+
+        sakura.style.left=Math.random()*100+'%';
+
+        sakura.style.animationDelay=Math.random()*8+'s';
+
+        sakura.style.animationDuration=(Math.random()*5+5)+'s';
+
+        stars.appendChild(sakura);
+    }
+}
+
+/* Background petals */
+function createPoemBackground(){
+
+    const bg = document.getElementById('poem-background');
+
+    bg.innerHTML='';
+
+    for(let i=0;i<25;i++){
+
+        const petal = document.createElement('div');
+
+        petal.className='floating-petal';
+
+        petal.style.left=Math.random()*100+'%';
+
+        petal.style.animationDelay=Math.random()*10+'s';
+
+        petal.style.animationDuration=(Math.random()*8+8)+'s';
+
+        bg.appendChild(petal);
+    }
+}
+
+/* Random poem */
+function showRandomPoem(){
+
+    let random;
+
+    do{
+        random=Math.floor(Math.random()*poems.length);
+    }
+    while(random===lastPoem);
+
+    lastPoem=random;
+
+    const poem=poems[random];
+
+    document.getElementById('poem-category').textContent=poem.category;
+    document.getElementById('poem-title').textContent=poem.title;
+    document.getElementById('poem-text').textContent=poem.full;
+    document.getElementById('poem-author').textContent='— '+poem.author;
+
+    createPoemBackground();
+
+    document.getElementById('splash-screen').classList.add('fade-out');
+
+    setTimeout(()=>{
+        document.getElementById('poem-screen').classList.add('show');
+    },800);
+}
+
+/* Back */
+function backToSplash(){
+
+    document.getElementById('poem-screen').classList.remove('show');
+
+    setTimeout(()=>{
+        document.getElementById('splash-screen').classList.remove('fade-out');
+    },500);
+}
+
+createStars();
+
+</script>
+
+</body>
+</html>
